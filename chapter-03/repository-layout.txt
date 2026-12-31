@@ -1,0 +1,13 @@
+rental-platform/
+├── README.md               What this is, who to ask, how to start
+├── AGENTS.md               Rules for AI assistants working here
+├── .mcp.json               Tools every assistant may use
+├── .agents/skills/         Our own skills, such as design-review
+├── docs/
+│   ├── requirements.md     The one page from Chapter 2
+│   ├── decisions/          001-replace-in-stages.md and friends
+│   ├── diagrams/           Source files, not screenshots
+│   └── runbooks/           What to do when something breaks
+├── infra/                  Bicep for every environment
+├── src/                    The application
+└── .github/workflows/      Checks and deployments

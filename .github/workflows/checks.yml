@@ -1,0 +1,33 @@
+name: checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Python tests and example
+        working-directory: chapter-14
+        run: |
+          python -m unittest -v
+          python example.py
+      - name: JSON, YAML and shell syntax
+        run: |
+          python -m json.tool chapter-03/mcp.json > /dev/null
+          pip install --quiet pyyaml==6.0.2
+          python -c "import yaml; yaml.safe_load(open('chapter-09/deploy-production.yml'))"
+          bash -n chapter-09/map-queries.sh
+      - name: Bicep build
+        run: az bicep build --file chapter-04/main.bicep --stdout > /dev/null
